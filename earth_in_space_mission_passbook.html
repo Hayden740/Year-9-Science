@@ -122,6 +122,8 @@ h1,h2,h3,.fredoka{font-family:'Fredoka',sans-serif}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .badge .bname{font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.25;display:block}
 .badge.earned .bname{color:var(--teal)}
+.mcard.side{border:2px dashed var(--acc);background:linear-gradient(150deg,#fff 55%,#fdf1f4)}
+.mcard.side .mnum{color:#d4677e;letter-spacing:.06em}
 .progressbar{margin:18px auto 2px;max-width:420px;height:12px;background:#e8efe9;border-radius:999px;overflow:hidden}
 .progressbar > div{
   height:100%;width:0%;border-radius:999px;
@@ -426,6 +428,56 @@ footer b{color:var(--lime);font-family:'Fredoka';font-weight:500}
 <script>
 /* ================= DIAGRAMS (inline SVG) ================= */
 const SVGS = {
+eclipse: `<svg viewBox="0 0 660 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top panel: solar eclipse — the Moon sits between the Sun and Earth and its shadow cone touches Earth. Bottom panel: lunar eclipse — Earth sits between the Sun and the Moon, and the Moon glows red inside Earth's shadow.">
+<defs>
+<radialGradient id="ecSun" cx="40%" cy="40%" r="70%">
+<stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#ffd24d"/><stop offset="100%" stop-color="#F46E63"/>
+</radialGradient>
+<radialGradient id="ecEarth" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#a8e0f5"/><stop offset="45%" stop-color="#4aa3cd"/><stop offset="100%" stop-color="#0d4a6e"/>
+</radialGradient>
+<radialGradient id="ecMoonRed" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#e8a58a"/><stop offset="60%" stop-color="#c1543a"/><stop offset="100%" stop-color="#7a2e1e"/>
+</radialGradient>
+</defs>
+<!-- ============ PANEL 1: SOLAR ============ -->
+<text x="20" y="30" font-size="17" font-family="Verdana,sans-serif" font-weight="bold" fill="#013148">1. SOLAR ECLIPSE — the Moon's shadow falls on Earth</text>
+<circle cx="90" cy="130" r="52" fill="url(#ecSun)"/>
+<g stroke="#ffd24d" stroke-width="3" stroke-linecap="round" opacity=".8">
+<line x1="90" y1="58" x2="90" y2="44"/><line x1="90" y1="202" x2="90" y2="216"/>
+<line x1="18" y1="130" x2="32" y2="130"/><line x1="141" y1="79" x2="151" y2="69"/>
+<line x1="141" y1="181" x2="151" y2="191"/>
+</g>
+<text x="90" y="235" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733">SUN</text>
+<!-- moon and shadow cone -->
+<polygon points="330,112 330,148 470,133 470,127" fill="#5b7482" opacity=".45"/>
+<circle cx="330" cy="130" r="18" fill="#8a97a0" stroke="#013148" stroke-width="2"/>
+<text x="330" y="98" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733">MOON</text>
+<circle cx="520" cy="130" r="58" fill="url(#ecEarth)" stroke="#013148" stroke-width="2"/>
+<ellipse cx="466" cy="130" rx="8" ry="13" fill="#2b3a44" opacity=".85"/>
+<text x="520" y="212" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733">EARTH</text>
+<line x1="452" y1="88" x2="463" y2="118" stroke="#F46E63" stroke-width="2.5"/>
+<text x="404" y="76" font-size="12.5" font-family="Verdana,sans-serif" fill="#F46E63" font-weight="bold">umbra — stand here</text>
+<text x="404" y="92" font-size="12.5" font-family="Verdana,sans-serif" fill="#F46E63" font-weight="bold">for totality!</text>
+<!-- ============ PANEL 2: LUNAR ============ -->
+<line x1="20" y1="262" x2="640" y2="262" stroke="#dbe6e0" stroke-width="2"/>
+<text x="20" y="292" font-size="17" font-family="Verdana,sans-serif" font-weight="bold" fill="#013148">2. LUNAR ECLIPSE — the Moon passes through Earth's shadow</text>
+<circle cx="90" cy="392" r="52" fill="url(#ecSun)"/>
+<g stroke="#ffd24d" stroke-width="3" stroke-linecap="round" opacity=".8">
+<line x1="90" y1="320" x2="90" y2="306"/><line x1="90" y1="464" x2="90" y2="478"/>
+<line x1="18" y1="392" x2="32" y2="392"/><line x1="141" y1="341" x2="151" y2="331"/>
+<line x1="141" y1="443" x2="151" y2="453"/>
+</g>
+<text x="90" y="472" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733" opacity="0">.</text>
+<circle cx="330" cy="392" r="46" fill="url(#ecEarth)" stroke="#013148" stroke-width="2"/>
+<text x="330" y="459" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733">EARTH</text>
+<polygon points="330,352 330,432 560,404 560,380" fill="#5b7482" opacity=".4"/>
+<circle cx="520" cy="392" r="20" fill="url(#ecMoonRed)" stroke="#013148" stroke-width="2"/>
+<text x="520" y="437" font-size="13" font-family="Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#0e2733">MOON</text>
+<text x="470" y="342" font-size="12.5" font-family="Verdana,sans-serif" fill="#c1543a" font-weight="bold">the "blood moon" —</text>
+<text x="470" y="358" font-size="12.5" font-family="Verdana,sans-serif" fill="#c1543a" font-weight="bold">red in Earth's shadow</text>
+<text x="640" y="470" font-size="11.5" font-family="Verdana,sans-serif" text-anchor="end" fill="#5b7482" font-style="italic">Not to scale — the real Sun is much bigger and much further away!</text>
+</svg>`,
 gravity: `<svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three people standing on different sides of Earth; for each of them gravity pulls toward the centre, so each feels their own 'down'">
 <defs>
 <radialGradient id="egrav" cx="35%" cy="30%" r="75%">
@@ -754,6 +806,34 @@ const MISSIONS = [
       {q:'"Synthesising" evidence means…', o:['Choosing your single favourite piece of evidence','Combining evidence from many investigations into one well-reasoned claim','Copying another group\'s answer'], a:1},
       {q:'Which combination makes Earth able to support life, as far as we know?', o:['Liquid water, a protective atmosphere and a steady climate','Being the biggest planet in the solar system','Having the most moons'], a:0}
     ]
+  },
+  {
+    id:7, side:true, icon:'🌑', accent:'#F38C9F', badge:'Eclipse Chaser',
+    title:'When the Sun Goes Dark',
+    question:'What causes solar and lunar eclipses?',
+    keywords:['eclipse','umbra','alignment','totality','orbit'],
+    reading:[
+      "Imagine standing outside on an ordinary morning when the sky begins to dim. Birds fall silent and roost. The air turns cold. Then, for a few strange minutes, day becomes night — and where the Sun should be, there is a black circle surrounded by a glowing white halo. This is a total solar <b>eclipse</b>, and people who see one never forget it.",
+      "A <b>solar eclipse</b> happens when the Moon moves directly between the Sun and Earth, so all three line up in a perfect <b>alignment</b>. The Moon blocks the sunlight and casts its shadow onto Earth. The darkest part of that shadow is called the <b>umbra</b> — and if you are standing inside it, you experience <b>totality</b>: the Sun completely covered. Here is the amazing coincidence that makes it possible: the Sun is about 400 times wider than the Moon, but it is also about 400 times further away — so from Earth, they look almost exactly the same size in the sky.",
+      "A <b>lunar eclipse</b> is the reverse: Earth moves between the Sun and the Moon, and Earth's shadow falls across the Moon. Instead of going completely dark, the Moon often glows a deep coppery red — sometimes called a 'blood moon'. The red light is sunlight that has bent through Earth's atmosphere on its way to the Moon: the same effect that makes our sunsets red.",
+      "But wait — the Moon orbits Earth every month, so why isn't there an eclipse every month? Because the Moon's <b>orbit</b> is tilted about 5 degrees compared with Earth's orbit around the Sun. Most months, the Moon's shadow passes just above or below Earth, and Earth's shadow misses the Moon. Only when the alignment is exact do we get an eclipse — which is why they feel so special.",
+      "One warning every eclipse chaser must know: <b>never look directly at the Sun</b>, even when it is mostly covered — it can permanently damage your eyes in seconds. Scientists use certified eclipse glasses or project the Sun's image through a pinhole onto paper. And mark your calendar: on 22 July 2028, a total solar eclipse will sweep right across Australia — with Adelaide seeing a deep partial eclipse. You will be finishing Year 9. Will you be watching (safely)?"
+    ],
+    diagram:'eclipse',
+    caption:"Two kinds of eclipse, one rule: it is all about shadows and alignment. In a solar eclipse the Moon's shadow touches Earth; in a lunar eclipse the Moon passes through Earth's shadow. (Not to scale!)",
+    myth:"Eclipses aren't actually rare — somewhere on Earth, a solar eclipse happens about every 18 months. What's rare is the Moon's narrow shadow crossing YOUR town: any one spot waits centuries, on average, for a total solar eclipse.",
+    quiz:[
+      {q:'A solar eclipse happens when…', o:['Earth moves between the Sun and the Moon','The Moon moves between the Sun and Earth, casting its shadow on Earth','The Sun switches off for a few minutes'], a:1},
+      {q:'Why isn\'t there an eclipse every single month?', o:['The Moon\'s orbit is tilted about 5°, so the shadows usually miss','The Moon only orbits Earth once a year','Clouds block most eclipses'], a:0},
+      {q:'During a lunar eclipse, the Moon often looks red because…', o:['The Moon heats up in Earth\'s shadow','Sunlight bends through Earth\'s atmosphere before reaching the Moon','Mars passes in front of the Moon'], a:1}
+    ],
+    spotlight:null,
+    fns:[
+      "You have already met <b>Walu, the Sun-woman</b> (Mission 2) and <b>Ngalindi, the Moon-man</b> (Mission 4) — both from the knowledge of the Yolŋu people of north-east Arnhem Land. Astronomers working with Yolŋu communities have recorded that a solar eclipse was explained as the Moon-man covering the Sun-woman as they travelled across the sky together.",
+      "Stop and look at what that account records: the <b>Moon</b> is identified as the cause of a solar eclipse. That is exactly what modern astronomy says — the Moon moving in front of the Sun. Working out that the Moon is responsible is genuinely difficult: during a solar eclipse the Moon is invisible (its dark side faces us), so connecting it to the event takes generations of careful sky-watching. Yolŋu astronomers made that connection long before telescopes existed."
+    ],
+    fnsQ1:"During a solar eclipse the Moon itself can't be seen — so what kind of long-term observations would it take to work out that the Moon is the cause?",
+    fnsQ2:"The Yolŋu account and the modern explanation both identify the Moon as the cause of a solar eclipse. What does that tell you about how Yolŋu knowledge was built?"
   }
 ];
 
@@ -770,7 +850,7 @@ function renderHome(){
   let done = 0;
   MISSIONS.forEach(m=>{
     const earned = read('done'+m.id)==='1';
-    if(earned) done++;
+    if(earned && !m.side) done++;
     const b = document.createElement('div');
     b.className = 'badge'+(earned?' earned':'');
     b.style.setProperty('--bcol', m.accent);
@@ -778,12 +858,12 @@ function renderHome(){
     bRow.appendChild(b);
 
     const c = document.createElement('button');
-    c.className = 'mcard'+(earned?' done':'');
+    c.className = 'mcard'+(earned?' done':'')+(m.side?' side':'');
     c.style.setProperty('--acc', m.accent);
     c.innerHTML = `
       <span class="done-tag">✔ COMPLETE</span>
       <div class="icon">${m.icon}</div>
-      <div class="mnum">${m.final?'Final Mission':'Mission '+m.id}</div>
+      <div class="mnum">${m.side?'⭐ Side Quest':(m.final?'Final Mission':'Mission '+m.id)}</div>
       <h3>${m.title.replace('Final Mission: ','')}</h3>
       <div class="q">“${m.question}”</div>`;
     c.onclick = ()=>openMission(m.id);
@@ -886,7 +966,7 @@ function removeEvImage(){
   flashSaved();
 }
 
-const PASS = {1:'gravity', 2:'rotation', 3:'seasons', 4:'moon', 5:'tides', 6:'earth'};
+const PASS = {1:'gravity', 2:'rotation', 3:'seasons', 4:'moon', 5:'tides', 6:'earth', 7:'shadow'};
 
 function scienceBlock(m, stepNum){
   const revealed = read(`m${m.id}_revealed`)==='1';
@@ -1101,7 +1181,7 @@ function openMission(id){
   current = MISSIONS.find(m=>m.id===id);
   const m = current;
   document.documentElement.style.setProperty('--macc', m.accent);
-  $('mTag').textContent = m.final ? '🪐 Final Mission' : `${m.icon} Mission ${m.id} · ${m.badge}`;
+  $('mTag').textContent = m.side ? `🌑 Side Quest · ${m.badge}` : (m.final ? '🪐 Final Mission' : `${m.icon} Mission ${m.id} · ${m.badge}`);
   $('mTitle').textContent = m.title.replace('Final Mission: ','');
   $('mQuestion').textContent = '“'+m.question+'”';
 
@@ -1174,8 +1254,8 @@ function missionBody(m){
     <p class="hint">Today's biggest discovery was… / A question I still have is…</p>
     ${field(m,'reflect','textarea',{ph:'My biggest discovery today was… A question I still have is…', tall:true})}
     <div class="finish-bar">
-      <button class="btn btn-primary" onclick="completeMission()">🎖️ Complete Mission ${m.id}</button>
-      <button class="btn btn-lime" onclick="downloadMissionDoc()">⬇️ Download my Mission ${m.id} report (Word)</button>
+      <button class="btn btn-primary" onclick="completeMission()">${m.side?'⭐ Complete the Side Quest':'🎖️ Complete Mission '+m.id}</button>
+      <button class="btn btn-lime" onclick="downloadMissionDoc()">⬇️ Download my ${m.side?'Side Quest':'Mission '+m.id} report (Word)</button>
       <div class="note">Everything you type is saved automatically on this device.</div>
     </div>
   </div>`;
@@ -1257,7 +1337,7 @@ function bindInputs(){
 function completeMission(){
   store('done'+current.id,'1');
   $('celIcon').textContent = current.icon;
-  $('celTitle').textContent = current.final ? 'Unit Complete! 🎉' : 'Mission '+current.id+' Complete!';
+  $('celTitle').textContent = current.side ? 'Side Quest Complete! ⭐' : (current.final ? 'Unit Complete! 🎉' : 'Mission '+current.id+' Complete!');
   $('celText').textContent = 'You\'ve earned the '+current.badge+' badge!';
   $('celebrate').classList.add('show');
 }
@@ -1292,7 +1372,7 @@ $('downloadBtn').onclick = ()=>{
   };
   MISSIONS.forEach(m=>{
     L.push('\n\n'+'#'.repeat(60));
-    L.push((m.final?'FINAL MISSION':'MISSION '+m.id)+': '+m.title.replace('Final Mission: ',''));
+    L.push((m.side?'SIDE QUEST':(m.final?'FINAL MISSION':'MISSION '+m.id))+': '+m.title.replace('Final Mission: ',''));
     L.push('Mission question: '+m.question);
     L.push('Badge: '+m.badge+'  |  Status: '+(read('done'+m.id)==='1'?'COMPLETE ✔':'in progress'));
     if(m.quiz){
@@ -1365,7 +1445,7 @@ function downloadMissionDoc(){
   body += sec('Quick Check Quiz', 'Comprehension questions answered from the science reading.',
     `${quizDone} of ${m.quiz.length} answered correctly`);
 
-  const title = m.final ? 'Final Mission: Is Earth Really Special?' : `Mission ${m.id}: ${m.title}`;
+  const title = m.side ? `Side Quest: ${m.title}` : (m.final ? 'Final Mission: Is Earth Really Special?' : `Mission ${m.id}: ${m.title}`);
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
 <head><meta charset="utf-8"><title>${title}</title><style>
   body{font-family:Calibri,sans-serif;color:#0e2733;font-size:11pt;line-height:1.45;margin:2cm}
@@ -1388,7 +1468,7 @@ function downloadMissionDoc(){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const team = (read('team')||'my').trim().split(/\s+/)[0].replace(/[^a-zA-Z0-9]/g,'')||'my';
-  a.download = (m.final?'final_mission':'mission'+m.id)+'_report_'+team+'.doc';
+  a.download = (m.side?'side_quest':(m.final?'final_mission':'mission'+m.id))+'_report_'+team+'.doc';
   a.click();
   URL.revokeObjectURL(a.href);
 }
