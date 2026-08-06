@@ -327,7 +327,8 @@ textarea.tall{min-height:130px}
   background:#fff;border:3px solid var(--teal);box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer;
   font-size:1.8rem;display:flex;align-items:center;justify-content:center;transition:transform .2s;padding:0}
 .help-btn:hover{transform:scale(1.1)}
-.help-btn .qm{position:absolute;font-size:.9rem;animation:qFloat 2.6s ease-in-out infinite;pointer-events:none}
+.help-btn .qm{position:absolute;font-size:.9rem;animation:qFloat 2.6s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
+.help-btn:hover .qm{animation-play-state:running}
 .help-btn .qm.q1{top:-9px;right:-3px}
 .help-btn .qm.q2{top:0;left:-12px;animation-delay:.9s}
 .help-btn .qm.q3{bottom:-8px;right:-10px;animation-delay:1.7s}
@@ -1545,6 +1546,15 @@ function toggleHelp(force){
   if(show){ $('helpMsg').innerHTML = helpAdvice(); p.classList.add('show'); }
   else p.classList.remove('show');
 }
+// hover behaviour: open while the cursor is over the button or the bubble, close when it leaves
+let helpHideTimer = null;
+[['helpBtn'],['helpPop']].forEach(([id])=>{
+  $(id).addEventListener('mouseenter', ()=>{ clearTimeout(helpHideTimer); toggleHelp(true); });
+  $(id).addEventListener('mouseleave', ()=>{
+    clearTimeout(helpHideTimer);
+    helpHideTimer = setTimeout(()=>toggleHelp(false), 180);
+  });
+});
 
 renderHome();
 </script>
