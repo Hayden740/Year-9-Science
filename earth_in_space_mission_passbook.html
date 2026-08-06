@@ -322,6 +322,26 @@ textarea.tall{min-height:130px}
   box-shadow:0 8px 24px rgba(0,0,0,.35);background:#000;
 }
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* ---- Help button + astronaut bubble ---- */
+.help-btn{position:fixed;left:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;
+  background:#fff;border:3px solid var(--teal);box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer;
+  font-size:1.8rem;display:flex;align-items:center;justify-content:center;transition:transform .2s;padding:0}
+.help-btn:hover{transform:scale(1.1)}
+.help-btn .qm{position:absolute;font-size:.9rem;animation:qFloat 2.6s ease-in-out infinite;pointer-events:none}
+.help-btn .qm.q1{top:-9px;right:-3px}
+.help-btn .qm.q2{top:0;left:-12px;animation-delay:.9s}
+.help-btn .qm.q3{bottom:-8px;right:-10px;animation-delay:1.7s}
+@keyframes qFloat{0%,100%{transform:translateY(0) rotate(-10deg);opacity:.7}50%{transform:translateY(-6px) rotate(12deg);opacity:1}}
+.help-pop{position:fixed;left:16px;bottom:92px;z-index:60;max-width:min(350px,calc(100vw - 32px));display:none;
+  align-items:flex-end;gap:8px;animation:pop .35s ease}
+.help-pop.show{display:flex}
+.help-pop .astro{font-size:2.7rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.help-bubble{background:#fff;border:2.5px solid var(--teal);border-radius:18px;border-bottom-left-radius:4px;
+  padding:14px 18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.24);font-size:.93rem;color:#0e2733;line-height:1.55;position:relative}
+.help-bubble b{color:var(--teal)}
+.help-bubble .hb-close{position:absolute;top:6px;right:9px;border:none;background:none;font-size:.95rem;cursor:pointer;color:var(--muted);padding:2px}
+.help-bubble .hb-title{font-family:'Fredoka';font-weight:600;color:var(--teal);margin-bottom:4px;padding-right:18px}
+
 .saved-flash{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
   background:var(--teal);color:#fff;font-family:'Fredoka';font-weight:500;
@@ -347,7 +367,7 @@ footer b{color:var(--lime);font-family:'Fredoka';font-weight:500}
   .step{padding:20px 16px}
 }
 @media print{
-  .hero,.badge-tray,.toolbar,footer,.backbtn,.finish-bar,.locked-science{display:none!important}
+  .hero,.badge-tray,.toolbar,footer,.backbtn,.finish-bar,.locked-science,.help-btn,.help-pop{display:none!important}
 }
 </style>
 </head>
@@ -410,6 +430,18 @@ footer b{color:var(--lime);font-family:'Fredoka';font-weight:500}
 </div>
 
 <div class="saved-flash" id="savedFlash">💾 Progress saved</div>
+
+<button class="help-btn" id="helpBtn" onclick="toggleHelp()" aria-label="What do I do next?">
+  <span>😵‍💫</span><span class="qm q1">❓</span><span class="qm q2">❔</span><span class="qm q3">❓</span>
+</button>
+<div class="help-pop" id="helpPop">
+  <div class="astro">🧑‍🚀</div>
+  <div class="help-bubble">
+    <button class="hb-close" onclick="toggleHelp(false)" aria-label="Close">✖</button>
+    <div class="hb-title">Mission Control here! 📡</div>
+    <div id="helpMsg"></div>
+  </div>
+</div>
 
 <div id="celebrate">
   <div class="cel-card">
@@ -1192,6 +1224,7 @@ function openMission(id){
   $('homeView').style.display='none';
   $('missionView').style.display='block';
   window.scrollTo({top:0});
+  toggleHelp(false);
   launchRocket();
 }
 
@@ -1350,6 +1383,7 @@ function goHome(){
   $('homeView').style.display='block';
   renderHome();
   window.scrollTo({top:0});
+  toggleHelp(false);
 }
 
 /* ================= RESET & DOWNLOAD ================= */
@@ -1471,6 +1505,45 @@ function downloadMissionDoc(){
   a.download = (m.side?'side_quest':(m.final?'final_mission':'mission'+m.id))+'_report_'+team+'.doc';
   a.click();
   URL.revokeObjectURL(a.href);
+}
+
+/* ================= HELP ASTRONAUT ================= */
+function helpAdvice(){
+  if($('missionView').style.display!=='block' || !current){
+    const next = MISSIONS.find(x=>!x.side && read('done'+x.id)!=='1');
+    if(next) return `You're at Mission Control. Your next mission is <b>${next.final?'the Final Mission':'Mission '+next.id}: ${next.title.replace('Final Mission: ','')}</b> — click its card to launch! 🚀`;
+    if(read('done7')!=='1') return `All six missions complete — amazing work, scientist! 🎉 But the <b>⭐ Side Quest: When the Sun Goes Dark</b> is still waiting. Eclipse Chaser badge, anyone?`;
+    return `Every mission AND the side quest complete — your passbook is full! 🏆 Download your answers with the green button, then stand by for your teacher's debrief.`;
+  }
+  const m = current, id = m.id;
+  const has = k => read(`m${id}_${k}`).trim()!=='';
+  const quizLeft = m.quiz.filter((q,qi)=>read(`m${id}_quiz${qi}`)==='').length;
+  if(m.final){
+    if(read(`m${id}_revealed`)!=='1') return `You're on the <b>Final Mission</b>! First step: ask your teacher for the <b>passcode</b> to unlock the briefing.`;
+    if(quizLeft) return `Briefing unlocked! 📖 Answer the <b>${quizLeft} quick check question${quizLeft>1?'s':''}</b> left, then move on to your big claim.`;
+    if(!has('claim')) return `Time for the <b>Mission Challenge</b>: do the Evidence Wall gallery walk, then write your scientific claim — <i>why is Earth so special?</i>`;
+    const bestLeft = [0,1,2,3,4].filter(i=>!has('best'+i)).length;
+    if(bestLeft) return `Great claim! Now fill in <b>My Strongest Evidence</b> — ${bestLeft} row${bestLeft>1?'s':''} of the table still need${bestLeft>1?'':'s'} evidence from the wall.`;
+    if(!has('tc1')||!has('tc2')||!has('tc3')) return `Almost there! Complete all three boxes of <b>How My Thinking Changed</b> — show off that open-mindedness. 💡`;
+    if(read('done'+id)!=='1') return `Everything's filled in — hit <b>🪐 Complete the Final Mission</b> to claim your badge!`;
+    return `Final Mission complete — you're a certified planetary scientist! 🏆 Download your report for your teacher.`;
+  }
+  if(!has('before')) return `You're at the start of ${m.side?'the Side Quest':'Mission '+id}. First stop: <b>Before We Investigate</b> — write what YOU think the answer is. There are no wrong answers!`;
+  if(!has('ev1')) return `Prediction locked in! ✅ Now it's <b>Time to Investigate</b> — explore the resources and write your evidence in the big box.`;
+  if(read(`m${id}_wall`).split('|').filter(Boolean).length===0) return `Evidence looking good! 🔍 Now fill in your group's <b>Evidence Wall card</b>, add it to the class wall, and tick the evidence types here. (Add a photo or video of your evidence too if you can!)`;
+  if(read(`m${id}_revealed`)!=='1') return `Card on the wall? Ask your teacher for today's <b>mission passcode</b> and unlock <b>The Science</b>. 🔓`;
+  if(quizLeft) return `Science unlocked! 📖 Read it carefully, then answer the <b>${quizLeft} quick check question${quizLeft>1?'s':''}</b> you have left.`;
+  if(!has('om1')||!has('om2')||!has('om3')) return `Nice reading! Now the <b>Open-mindedness Checkpoint</b> — compare what you first thought with what the science showed. All three boxes!`;
+  if(!has('atsi1')||!has('atsi2')) return `One of the best parts: <b>First Nations Science</b>. Read it carefully, then answer both questions below it.`;
+  if(!has('reflect')) return `Last step: <b>Mission Complete</b> — write your biggest discovery and a question you still have.`;
+  if(read('done'+id)!=='1') return `Everything's done — press that <b>Complete ${m.side?'the Side Quest':'Mission '+id}</b> button and claim your badge! 🎖️`;
+  return `${m.side?'Side Quest':'Mission '+id} complete — legend! 🎖️ Head back to Mission Control to choose what's next.`;
+}
+function toggleHelp(force){
+  const p = $('helpPop');
+  const show = force!==undefined ? force : !p.classList.contains('show');
+  if(show){ $('helpMsg').innerHTML = helpAdvice(); p.classList.add('show'); }
+  else p.classList.remove('show');
 }
 
 renderHome();
