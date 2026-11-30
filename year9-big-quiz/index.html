@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 9 Really Really Big Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+/* VOICE: bright, end-of-year fun, but clear enough to sit as a real test
+   IDEA: a game-show quiz board, one question at a time, four big answer buttons
+   PICTURE: the live question card is the picture; round colours carry each strand
+   COLOUR and TYPE: Seaford teal ground, lime/coral/sage/sky per round; Fredoka + Nunito Sans
+   LAYOUT: one centred column up to 860px, progress at top, stacks naturally on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#013148,#011F2E);--card:light-dark(#0B4561,#0A3349);--ink:#F4F9FB;--soft:#BFD6E0;
+ --lime:#BDD675;--coral:#F46E63;--sage:#7AC698;--sky:#C0E7F8;--dark:#013148;--acc:var(--lime)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:'Fredoka','Trebuchet MS',sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+.hidden{display:none!important}
+.r-chem{--acc:var(--coral)}.r-bio{--acc:var(--sage)}.r-phys{--acc:var(--sky)}.r-earth{--acc:var(--lime)}
+.tag{display:inline-block;font-weight:800;font-size:14px;color:var(--dark);background:var(--acc);border-radius:999px;padding:4px 12px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--lime);color:var(--dark);border:0;border-radius:14px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;min-height:52px;padding:12px 28px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* start */
+.hero{position:relative;padding:20px 0 8px}
+.hero h1{font-size:clamp(40px,8vw,72px);font-weight:700;max-width:12ch}
+.hero .sub{color:var(--soft);font-weight:700;font-size:19px;margin:16px 0 0}
+.dots{position:absolute;right:0;top:10px;width:min(34vw,240px);aspect-ratio:1}
+.dots i{position:absolute;border-radius:50%;animation:pop .6s ease-out both}
+.dots i:nth-child(1){background:var(--coral);width:62%;height:62%;right:0;top:0}
+.dots i:nth-child(2){background:var(--lime);width:34%;height:34%;left:4%;top:44%;animation-delay:.12s}
+.dots i:nth-child(3){background:var(--sage);width:44%;height:44%;right:10%;bottom:-6%;animation-delay:.24s}
+.dots i:nth-child(4){background:var(--sky);width:18%;height:18%;left:22%;top:4%;animation-delay:.36s}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+@media(max-width:600px){.dots{position:static;width:150px;margin:0 0 12px auto}}
+.rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}
+@media(max-width:700px){.rounds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{background:var(--card);border-radius:16px;padding:16px 18px;border-top:8px solid var(--acc)}
+.rc b{display:block;font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;margin:4px 0 2px}
+.rc small{color:var(--soft);font-size:14px;line-height:1.35;display:block}
+.how{background:var(--card);border-radius:16px;padding:20px 24px;margin-bottom:28px}
+.how ol{margin:8px 0 0;padding-left:22px}.how li{margin:4px 0}
+label{display:block;font-weight:800;margin-bottom:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+input{flex:1 1 260px;font:inherit;font-size:18px;border:2px solid #3E6A80;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:52px}
+
+/* question */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.count{color:var(--soft);font-weight:800;font-size:15px}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.bar span{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qhead{display:flex;gap:20px;align-items:flex-start;margin-bottom:28px}
+.qn{flex:none;width:68px;height:68px;border-radius:50%;background:var(--acc);color:var(--dark);font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;display:grid;place-items:center}
+.qhead h2{font-size:clamp(24px,4vw,34px);font-weight:600;padding-top:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.qn{width:54px;height:54px;font-size:24px}}
+.opt{display:flex;gap:16px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:3px solid transparent;border-radius:16px;padding:16px 18px;min-height:72px;font-size:18px;font-weight:700;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#3E6A80}
+.opt .l{flex:none;font-family:'Fredoka',sans-serif;font-size:26px;color:var(--acc);width:28px}
+.opt.sel{border-color:var(--acc);background:#11587A}
+.nav{display:flex;justify-content:flex-end;margin-top:24px}
+
+/* results */
+.big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(64px,14vw,120px);line-height:1;color:var(--acc);margin:12px 0 4px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 24px}
+.review{display:grid;gap:10px;margin:20px 0 28px}
+.rv{background:var(--card);border-radius:14px;padding:14px 18px;border-left:8px solid var(--sage)}
+.rv.wrong{border-left-color:var(--coral)}
+.rv p{margin:0}.rv .q{color:var(--soft);font-size:15px}.rv .a{font-weight:700}
+.rv .mark{font-weight:800;font-size:14px;color:var(--dark);border-radius:99px;padding:2px 10px;margin-right:8px;background:var(--sage)}
+.rv.wrong .mark{background:var(--coral)}
+.final{background:#F4F9FB;color:var(--dark);border-radius:20px;padding:28px;margin:16px 0 24px}
+.final h2{font-size:30px}
+.final .big{color:var(--dark)}
+.final table{width:100%;border-collapse:collapse;margin-top:16px;font-size:17px}
+.final td{padding:10px 4px;border-top:2px solid #C0E7F8}
+.final td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.stamp{font-size:14px;color:#4A6270;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="start">
+ <div class="hero">
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="tag" style="--acc:var(--lime)">Year 9 Science · End of Year 2026</p>
+  <h1 style="margin-top:16px">End of Year Really Really Big Quiz</h1>
+  <p class="sub">40 questions · 4 rounds · just you</p>
+ </div>
+ <div class="rounds" id="roundCards"></div>
+ <div class="how">
+  <h3 style="font-size:22px">How it works</h3>
+  <ol>
+   <li>Answer 10 multiple choice questions in each round. Work on your own.</li>
+   <li>At the end of each round you’ll see your score and the right answers.</li>
+   <li>At the end, show your teacher your final score out of 40.</li>
+  </ol>
+ </div>
+ <form id="nameForm">
+  <label for="name">Your name</label>
+  <div class="row"><input id="name" autocomplete="name" placeholder="First and last name" required><button class="btn" id="go">Start the quiz</button></div>
+ </form>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="top"><span class="tag" id="qTag"></span><span class="count" id="qCount"></span></div>
+ <div class="bar"><span id="qBar"></span></div>
+ <div class="qhead"><div class="qn" id="qNum"></div><h2 id="qText"></h2></div>
+ <div class="opts" id="qOpts" role="radiogroup" aria-labelledby="qText"></div>
+ <div class="nav"><button class="btn" id="next" disabled>Lock it in</button></div>
+</section>
+
+<section id="roundEnd" class="hidden">
+ <span class="tag" id="reTag"></span>
+ <div class="big" id="reScore"></div>
+ <p class="lead" id="reLead"></p>
+ <h3 style="font-size:22px">Your answers</h3>
+ <div class="review" id="reList"></div>
+ <button class="btn" id="reNext"></button>
+</section>
+
+<section id="done" class="hidden">
+ <h1 style="font-size:clamp(34px,6vw,52px)">Quiz complete!</h1>
+ <p class="lead" style="margin-top:10px">Show this screen to your teacher.</p>
+ <div class="final">
+  <h2 id="fName"></h2>
+  <div class="big" id="fScore"></div>
+  <p id="fMsg" style="margin:0;font-weight:700"></p>
+  <table id="fTable"></table>
+  <p class="stamp" id="fStamp"></p>
+ </div>
+ <button class="btn" id="restart" style="background:var(--card);color:var(--ink)">Start again (new attempt)</button>
+</section>
+
+</main>
+<script>
+{
+const ROUNDS=[
+ {k:'r-chem',name:'Chemistry',topic:'Atomic theory and chemical reactions',qs:[
+  ['Which particle in an atom has a positive charge?',['Proton','Neutron','Electron','Photon']],
+  ['Where in an atom are protons and neutrons found?',['In the nucleus','In the electron shells','Outside the atom','Spread evenly through the atom']],
+  ['The atomic number of an element tells you the number of…',['Protons','Neutrons','Electron shells','Atoms in a molecule']],
+  ['Whose gold foil experiment showed that atoms have a small, dense nucleus?',['Ernest Rutherford','John Dalton','J.J. Thomson','Marie Curie']],
+  ['An atom has a mass number of 23 and an atomic number of 11. How many neutrons does it have?',['12','11','23','34'],1],
+  ['Atoms of the same element with different numbers of neutrons are called…',['Isotopes','Ions','Compounds','Molecules']],
+  ['In a closed system, how does the total mass before a reaction compare with the total mass after?',['It is the same','It is bigger after','It is smaller after','It depends on the colour']],
+  ['Which of these is a sign that a chemical reaction has happened?',['Gas bubbles are produced','Ice melts','Sugar dissolves in water','Water boils']],
+  ['Acid + metal → salt + ____ . What is the missing product?',['Hydrogen gas','Oxygen','Water','Carbon dioxide']],
+  ['Balance it: 2H₂ + O₂ → __H₂O. What number goes in the gap?',['2','1','3','4'],1],
+ ]},
+ {k:'r-bio',name:'Biology',topic:'Body systems and coordination',qs:[
+  ['Which TWO body systems control and coordinate the body?',['Nervous and endocrine','Digestive and respiratory','Skeletal and muscular','Circulatory and excretory']],
+  ['Chemical messengers carried in the blood are called…',['Hormones','Neurons','Enzymes','Antibodies']],
+  ['What are nerve cells called?',['Neurons','Hormones','Glands','Receptors']],
+  ['A fast, automatic response, like pulling your hand off a hot stove, is called a…',['Reflex','Hormone','Stimulus','Synapse']],
+  ['Which is the correct order for a response?',['Stimulus → receptor → control centre → effector → response','Receptor → stimulus → effector → control centre → response','Effector → stimulus → receptor → response → control centre','Response → effector → control centre → receptor → stimulus']],
+  ['Keeping the body’s internal conditions stable is called…',['Homeostasis','Photosynthesis','Respiration','Digestion']],
+  ['Which organ makes insulin to control blood sugar?',['Pancreas','Liver','Kidney','Heart']],
+  ['When your body gets too hot, it…',['Sweats','Shivers','Narrows blood vessels near the skin','Stops breathing']],
+  ['The brain and spinal cord together make up the…',['Central nervous system','Peripheral nervous system','Endocrine system','Reflex arc']],
+  ['Which gland is often called the “master gland”?',['Pituitary','Thyroid','Adrenal','Pancreas']],
+ ]},
+ {k:'r-phys',name:'Physics',topic:'Energy transfer',qs:[
+  ['What are the three ways heat can be transferred?',['Conduction, convection and radiation','Reflection, refraction and absorption','Melting, boiling and freezing','Push, pull and twist']],
+  ['Heat moving through a metal spoon in hot soup is an example of…',['Conduction','Convection','Radiation','Reflection']],
+  ['Warm air rising and cool air sinking in a room is an example of…',['Convection','Conduction','Radiation','Insulation']],
+  ['How does heat from the Sun reach Earth through empty space?',['Radiation','Conduction','Convection','Evaporation']],
+  ['What is the unit used to measure energy?',['Joule','Newton','Watt','Metre']],
+  ['Energy cannot be created or destroyed. What can happen to it?',['It is transferred or transformed','It disappears','It turns into mass','It stops moving']],
+  ['A material that does NOT let heat pass through it easily is called…',['An insulator','A conductor','A radiator','An absorber']],
+  ['Which surface absorbs radiant heat the best?',['Dull black','Shiny silver','Matt white','Glossy white']],
+  ['Heat always flows from…',['A hotter object to a colder one','A colder object to a hotter one','A bigger object to a smaller one','A higher object to a lower one']],
+  ['An old light globe uses 100 J of energy but gives out only 10 J of light. Where does most of the wasted energy go?',['Heat (thermal energy)','Sound','Kinetic energy','Chemical energy']],
+ ]},
+ {k:'r-earth',name:'Earth Systems',topic:'Earth’s spheres and the carbon cycle',qs:[
+  ['What are the four spheres of the Earth system?',['Geosphere, hydrosphere, atmosphere, biosphere','Crust, mantle, outer core, inner core','Solid, liquid, gas, plasma','Troposphere, stratosphere, mesosphere, thermosphere']],
+  ['Which process do plants use to take in carbon dioxide and make glucose?',['Photosynthesis','Respiration','Combustion','Decomposition']],
+  ['Which process releases carbon dioxide from living things as they use energy?',['Respiration','Photosynthesis','Condensation','Erosion']],
+  ['Burning fossil fuels releases which greenhouse gas?',['Carbon dioxide','Oxygen','Nitrogen','Helium']],
+  ['Which of these is a carbon sink (it stores carbon)?',['The ocean','A car exhaust','An erupting volcano','A bushfire']],
+  ['The enhanced greenhouse effect is causing…',['A rise in Earth’s average temperature','Longer days','More earthquakes','The Moon to move closer']],
+  ['As oceans absorb more carbon dioxide, seawater becomes more…',['Acidic','Salty','Alkaline','Fresh']],
+  ['Fossil fuels formed from…',['The remains of ancient plants and animals','Cooled volcanic lava','Meteorites','Sea salt']],
+  ['What does carbon capture and storage do?',['Captures CO₂ from places like power stations and stores it underground','Stores coal in warehouses','Turns CO₂ into oxygen in factories','Freezes carbon in Antarctica']],
+  ['Which greenhouse gas is released in large amounts by cattle?',['Methane','Oxygen','Hydrogen','Helium']],
+ ]},
+];
+const L='ABCD', KEY='y9-big-quiz-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newState(name){
+ // per-student option order; ordered-number questions keep ascending order
+ const order=ROUNDS.map(r=>r.qs.map(q=>q[2]?[0,1,2,3].sort((x,y)=>Number(q[1][x])-Number(q[1][y])):shuffle([0,1,2,3])));
+ return {name,order,answers:ROUNDS.map(()=>Array(10).fill(null)),r:0,q:0,phase:'quiz',started:Date.now()};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.order&&s.answers)return s}catch(e){}return null}
+function show(id){for(const s of ['start','quiz','roundEnd','done'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)}
+function setRound(el,r){el.classList.remove('r-chem','r-bio','r-phys','r-earth');el.classList.add(ROUNDS[r].k)}
+function roundScore(r){return S.answers[r].reduce((t,a,i)=>t+(a===0?1:0),0)}
+
+$('roundCards').innerHTML=ROUNDS.map((r,i)=>`<div class="rc ${r.k}"><span class="count">Round ${i+1} · Q${i*10+1} to ${i*10+10}</span><b>${r.name}</b><small>${r.topic}</small></div>`).join('');
+
+function renderQ(){
+ const R=ROUNDS[S.r],q=R.qs[S.q],n=S.r*10+S.q+1,ord=S.order[S.r][S.q],cur=S.answers[S.r][S.q];
+ setRound($('quiz'),S.r);
+ $('qTag').textContent=`Round ${S.r+1} · ${R.name}`;
+ $('qCount').textContent=`Question ${n} of 40`;
+ $('qBar').style.width=((n-1)/40*100)+'%';
+ $('qNum').textContent=n;
+ $('qText').textContent=q[0];
+ $('qOpts').innerHTML=ord.map((oi,pos)=>`<button class="opt${cur===oi?' sel':''}" role="radio" aria-checked="${cur===oi}" data-o="${oi}"><span class="l">${L[pos]}</span><span>${esc(q[1][oi])}</span></button>`).join('');
+ $('next').disabled=cur===null;
+ $('next').textContent=S.q===9?'Finish round':'Lock it in';
+ show('quiz');
+}
+$('qOpts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ S.answers[S.r][S.q]=Number(b.dataset.o);save();
+ for(const o of $('qOpts').children){const on=o===b;o.classList.toggle('sel',on);o.setAttribute('aria-checked',on)}
+ $('next').disabled=false;
+});
+document.addEventListener('keydown',e=>{
+ if($('quiz').classList.contains('hidden'))return;
+ const i='abcd'.indexOf(e.key.toLowerCase());
+ if(i>=0&&!e.target.closest('input')){$('qOpts').children[i]?.click()}
+ if(e.key==='Enter'&&!$('next').disabled&&!e.target.closest('button'))$('next').click();
+});
+$('next').addEventListener('click',()=>{
+ if(S.answers[S.r][S.q]===null)return;
+ if(S.q<9){S.q++;save();renderQ()}else{S.phase='roundEnd';save();renderRoundEnd()}
+});
+
+function renderRoundEnd(){
+ const R=ROUNDS[S.r],sc=roundScore(S.r);
+ setRound($('roundEnd'),S.r);
+ $('reTag').textContent=`Round ${S.r+1} · ${R.name} complete`;
+ $('reScore').textContent=`${sc}/10`;
+ $('reLead').textContent=sc===10?'Perfect round!':sc>=7?'Great work!':sc>=5?'Solid effort. Check the ones you missed below.':'Have a look at the right answers below, then keep going.';
+ $('reList').innerHTML=R.qs.map((q,i)=>{
+  const a=S.answers[S.r][i],ok=a===0,n=S.r*10+i+1;
+  return `<div class="rv${ok?'':' wrong'}"><p class="q"><span class="mark">${ok?'Correct':'Not quite'}</span>Q${n}. ${esc(q[0])}</p>`+
+   (ok?`<p class="a">${esc(q[1][0])}</p>`:`<p class="a">Answer: ${esc(q[1][0])}</p><p class="q">You chose: ${esc(q[1][a])}</p>`)+`</div>`;
+ }).join('');
+ $('reNext').textContent=S.r<3?`Start Round ${S.r+2}: ${ROUNDS[S.r+1].name}`:'See my final score';
+ show('roundEnd');
+}
+$('reNext').addEventListener('click',()=>{
+ if(S.r<3){S.r++;S.q=0;S.phase='quiz';save();renderQ()}else{S.phase='done';S.finished=S.finished||Date.now();save();renderDone()}
+});
+
+function renderDone(){
+ const scores=ROUNDS.map((_,r)=>roundScore(r)),tot=scores.reduce((a,b)=>a+b,0);
+ $('fName').textContent=S.name;
+ $('fScore').textContent=`${tot}/40`;
+ $('fMsg').textContent=tot>=36?'Science legend!':tot>=30?'Excellent result!':tot>=20?'Good work this year!':'Thanks for giving it a go!';
+ $('fTable').innerHTML=ROUNDS.map((r,i)=>`<tr><td>Round ${i+1}: ${r.name}</td><td>${scores[i]}/10</td></tr>`).join('');
+ const d=new Date(S.finished);
+ $('fStamp').textContent='Finished '+d.toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ show('done');
+}
+$('nameForm').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('name').value.trim();if(!n)return;
+ S=newState(n);save();renderQ();
+});
+$('restart').addEventListener('click',()=>{
+ try{localStorage.removeItem(KEY)}catch(e){}
+ S=null;$('name').value='';show('start');
+});
+
+S=load();
+if(S){$('name').value=S.name;if(S.phase==='done')renderDone();else if(S.phase==='roundEnd')renderRoundEnd();else renderQ()}
+}
+</script>
+</body>
+</html>
